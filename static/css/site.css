@@ -157,7 +157,15 @@ th { color: var(--text-2); font-weight: 500; font-size: .85rem; }
   margin: 0; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
   background: var(--bg0); box-shadow: var(--shadow);
 }
+span.shot { display: block; }
 .shot img { display: block; width: 100%; }
+/* A window capture (lmgw's docs/screenshots): 2090x1250 with the 1920x1080 window at 85,67 and its
+   shadow on a transparent margin. The image is pulled out by that margin, so the window itself fills
+   the box and spacing is measured from its edge; the shadow spills over. */
+.window { display: flow-root; }
+.window img { display: block; width: 108.854%; max-width: none; margin: -3.49% -4.427% -5.365%; }
+figure a:has(> .window) { display: block; border-radius: 6px; }
+figure a:has(> .window) + figcaption { position: relative; }
 .hero-shot { max-width: 1100px; margin: 18px auto 0; }
 
 .band { padding: 56px 0; border-top: 1px solid var(--border); }

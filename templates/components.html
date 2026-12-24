@@ -1,9 +1,11 @@
 {#- Components for content files and templates. Their output starts at column 0 and carries no
     blank lines, so Markdown passes it through as one HTML block. -#}
 
-{% component shot(src: string, alt: string, caption: string = "", title: string = "") %}
-{%- set small = resize_image(path="img/shots/" ~ src, width=1120, op="fit_width", format="webp", quality=88) -%}
-<figure><a href="/img/shots/{{ src }}"><span class="shot"><img src="{{ small.url }}" alt="{{ alt }}" width="{{ small.width }}" height="{{ small.height }}" loading="lazy" decoding="async"></span></a>{% if caption %}<figcaption>{% if title %}<b>{{ title }}</b> · {% endif %}{{ caption }}</figcaption>{% endif %}</figure>
+{#- A linked screenshot. By default it is a whole app window that brings its own corners, shadow and
+    transparent margin (lmgw's). `framed` is for a flat picture, which gets the site's frame. -#}
+{% component shot(src: string, alt: string, caption: string = "", title: string = "", framed: bool = false) %}
+{%- set small = resize_image(path="img/shots/" ~ src, width=1220, op="fit_width", format="webp", quality=88) -%}
+<figure><a href="/img/shots/{{ src }}"><span class="{% if framed %}shot{% else %}window{% endif %}"><img src="{{ small.url }}" alt="{{ alt }}" width="{{ small.width }}" height="{{ small.height }}" loading="lazy" decoding="async"></span></a>{% if caption %}<figcaption>{% if title %}<b>{{ title }}</b> · {% endif %}{{ caption }}</figcaption>{% endif %}</figure>
 {% endcomponent shot %}
 
 {% component gallery() %}

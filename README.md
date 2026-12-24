@@ -10,6 +10,7 @@ JavaScript, no tracking and no third-party requests: fonts and images are served
 just serve      # live preview on http://127.0.0.1:1111 (fetches the pinned Zola into .tools/ first)
 just build      # build into public/, as the Pages workflow does
 just check      # build and check every link, external ones included
+just og         # rebuild the link preview static/img/og.png from the Overview screenshot
 just compat     # refresh data/compat.json from a run of lmgw's live API check (see below)
 just shots      # screenshots of every page, light, dark and phone width, into target/shots/
 ```
@@ -24,7 +25,7 @@ just shots      # screenshots of every page, light, dark and phone width, into t
 | `content/` | The pages, in Markdown. Content is templated, so components work in it: `{{ <shot … /> }}`, `{% <gallery> %}`. |
 | `templates/` | `base.html` (header, footer), one template per page kind, `components.html` (the components, and the API reference's schema rendering). |
 | `static/css/site.css` | All styles. The palette follows the lmgw dashboard's (`crates/lmgw-ui/assets/app.css`), dark first, light from the OS setting. |
-| `static/img/shots/` | Dashboard screenshots, from lmgw's `docs/screenshots/`. The build makes WebP copies for the page and links the PNGs. |
+| `static/img/shots/` | Screenshots: lmgw's from its `docs/screenshots/`, and the `kai-*.png`. The build makes WebP copies for the page; the gallery links the PNGs. |
 | `static/openapi.json` | lmgw's complete OpenAPI document (`/api/openapi.json`); `templates/api.html` renders the API reference from it. |
 | `static/openapi-v1.json` | The developer document (`/v1/openapi.json`), offered as a second download on the API page only. |
 | `data/compat.json` | The sanitised result of lmgw's live API check, for the compatibility page (`templates/compat.html`). |
@@ -51,7 +52,10 @@ just shots      # screenshots of every page, light, dark and phone width, into t
 - **The release lists** of lmgw and Kai are fetched on every Pages build, which also runs daily,
   so a new release shows up within a day without a commit. `just releases` refreshes the committed
   copies, which the build falls back to.
-- **Screenshots** are copies of lmgw's `docs/screenshots/`; refresh them when those change.
+- **Screenshots** of lmgw are copies of its `docs/screenshots/` (not `thumbs/`); refresh them when
+  those change, then run `just og` if the Overview changed. They are whole app windows that bring
+  their own shadow and transparent margin, which `.window` in `site.css` is sized to; a flat picture
+  takes `framed={true}` on `<shot />` and gets the site's frame.
 
 ## Deploying
 

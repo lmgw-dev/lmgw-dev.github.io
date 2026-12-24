@@ -31,12 +31,22 @@ too.
 {{ <shot src="models.png" alt="Models page" title="Models" caption="local models, aliases and upstream catalogs" /> }}
 {{ <shot src="usage.png" alt="Usage page" title="Usage" caption="tokens, latency, throughput and cost" /> }}
 {{ <shot src="traffic.png" alt="Traffic page" title="Traffic" caption="every request, across both API dialects" /> }}
-{{ <shot src="backends.png" alt="Backends page" title="Backends" caption="engine images built from git" /> }}
-{{ <shot src="chat-voice-panel.png" alt="Voice mode in the chat" title="Voice mode" caption="talk with a conversation on your own speech models" /> }}
+{{ <shot src="engines.png" alt="Engines page" title="Engines" caption="llama.cpp, audio.cpp and sd.cpp images built from git" /> }}
 {{ <shot src="mcp-servers.png" alt="MCP servers page" title="MCP servers" caption="one /mcp endpoint for all tools" /> }}
+{{ <shot src="api-reference.png" alt="API reference page" title="API reference" caption="live OpenAPI docs with a request tester" /> }}
 {% </gallery> %}
 
-The app window at 1920×1080, a 1080p screen at 125% scaling. Select a screenshot for the full image.
+### Voice in the Chat
+
+{% <gallery> %}
+{{ <shot src="chat-voice-panel.png" alt="Voice mode in the chat panel" title="Voice mode" caption="the panel in the composer's place" /> }}
+{{ <shot src="chat-voice-focus.png" alt="Voice mode in the focus view" title="Focus view" caption="the orb while the voice speaks" /> }}
+{{ <shot src="chat-voice-menu.png" alt="The composer's voice menu" title="Voice menu" caption="read-aloud and the window's audio devices" /> }}
+{{ <shot src="settings-chat-voice.png" alt="The Voice group in Settings, Chat" title="Settings → Chat → Voice" caption="the defaults every thread inherits" /> }}
+{% </gallery> %}
+
+The app window, 1920×1080 at its default 125% interface scale, with the frame and shadow it draws on
+Linux. Select a screenshot for the full image.
 
 ## Features
 

@@ -70,11 +70,11 @@ extension Kai works through.
 
 ## Screenshots
 
-{{ <shot src="kai-desktop.png" alt="Kai's overlays on a desktop: a recipe as a text overlay, a weather card, and the ring while Kai speaks" title="Overlays" caption="a text overlay, a weather card and the ring while Kai speaks" /> }}
+{{ <shot src="kai-desktop.png" alt="Kai's overlays on a desktop: a recipe as a text overlay, a weather card, and the ring while Kai speaks" title="Overlays" caption="a text overlay, a weather card and the ring while Kai speaks" framed={true} /> }}
 
 {% <gallery> %}
-{{ <shot src="kai-approval.png" alt="The approval card asking whether Kai may type a message" title="Approval card" caption="Kai asks before it types; answer with Enter, Esc or your voice" /> }}
-{{ <shot src="kai-settings.png" alt="The settings window's Tools page with a policy for each tool" title="Settings" caption="who may call each tool, and whether it asks first" /> }}
+{{ <shot src="kai-approval.png" alt="The approval card asking whether Kai may type a message" title="Approval card" caption="Kai asks before it types; answer with Enter, Esc or your voice" framed={true} /> }}
+{{ <shot src="kai-settings.png" alt="The settings window's Tools page with a policy for each tool" title="Settings" caption="who may call each tool, and whether it asks first" framed={true} /> }}
 {% </gallery> %}
 
 Stand-in content on a 1080p screen at 125% scaling. Select a screenshot for the full image.

@@ -46,6 +46,10 @@ releases:
     jq -r '.[] | "lmgw " + .tag + "  " + .published' data/releases.json
     jq -r '.[] | "kai  " + .tag + "  " + .published' data/releases-kai.json
 
+# Regenerate static/img/og.png, the link preview, from the Overview screenshot: flattened on the dark background (--bg1 in site.css), 1200x630
+og:
+    magick static/img/shots/overview.png -resize 1200x630 -background '#1C2024' -gravity center -extent 1200x630 -alpha remove -alpha off -strip -define png:exclude-chunks=date,time static/img/og.png
+
 # Screenshot every page, light and dark, desktop and phone, into target/shots/ (needs `just serve` running)
 shots:
     mkdir -p target/shots
