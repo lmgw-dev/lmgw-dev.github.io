@@ -17,7 +17,7 @@ weight = 2
 `127.0.0.1:8787` is lmgw's default address; **Settings → Network & access** changes it. The
 Anthropic SDKs want the bare address because they add `/v1/messages` themselves.
 
-`/v1` and `/mcp` accept requests without a key until **Require gateway API keys on /v1** is on.
+`/v1` and `/mcp` accept requests without a key until **Require a client key on /v1** is on.
 From then on, send a key from **Usage → Keys & budgets** as `Authorization: Bearer <key>`, or as
 `x-api-key: <key>` the way Anthropic clients do. A key can be limited to some aliases and tools,
 and carry a budget and rate limits.

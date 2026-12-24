@@ -13,7 +13,7 @@ client can ignore.
 
 ## Connect
 
-lmgw listens on `127.0.0.1:8787` by default. Until you turn on **Require gateway API keys on /v1**
+lmgw listens on `127.0.0.1:8787` by default. Until you turn on **Require a client key on /v1**
 in its settings, any key or none is accepted; after that, use a key from **Usage → Keys &
 budgets**.
 
@@ -57,6 +57,9 @@ sample joins only the text blocks.
 `GET /v1/models` lists every alias with what lmgw knows about it, read from the GGUF file, the
 running llama-server, a provider's catalog or your own overrides. A client can decide from this
 whether to send images, offer tools or show a thinking toggle, instead of guessing from the name.
+A key with a model scope sees only its own models there, and any other id is a `404`. A request with
+an `anthropic-version` header gets Anthropic's list shape, paged as Anthropic does: without a
+`limit`, the first 20.
 
 ```json
 {
@@ -95,19 +98,20 @@ When a route cannot express a control, the response says so in `x-lmgw-reasoning
 
 ## Which model answered
 
-A local model can have a fallback, usually a cloud alias that takes over while the GPU hold pauses
-local models, or while another program holds the memory the model needs. The response body keeps the alias you asked for in its `model` field, so
+A model or alias can have a fallback, usually a cloud alias that takes over while the GPU hold pauses
+local models, while another program holds the memory the model needs, or when a cloud provider can't
+be reached. The response body keeps the alias you asked for in its `model` field, so
 clients that check it keep working. The headers say what really happened:
 
 - `x-lmgw-fallback` names the alias that answered instead, and `x-lmgw-fallback-reason` says why.
+  A fallback can have one of its own; `x-lmgw-fallback-chain` lists every hop with its reason.
 - `x-lmgw-images-omitted` counts images that went to a fallback without vision as text
   placeholders.
 - `x-lmgw-candidate` names the local model that answered a candidate alias: one name for a primary
   model and alternates, answered by whichever of them is already loaded.
 
 With no fallback, a request to a paused model fails with `503` and the code `gpu_hold`, so the
-fallback settings decide whether a request may leave the machine. Chat models take the
-gateway-wide hold fallback unless their own row says otherwise. The
+fallback set on each model and alias decides whether a request may leave the machine. The
 [headers table](/docs/api/#headers) lists all of them. The [API compatibility](@/docs/compat.md)
 page shows which scenarios the OpenAI and Anthropic routes pass against the official SDKs.
 
@@ -187,13 +191,12 @@ A desktop or phone client like [Kai](@/kai.md) or [Kai mobile](@/kai-mobile.md) 
 model calls: Chat threads it shares with the dashboard, a feed of changes, an identity of its own
 and a way to offer its own tools. lmgw has these as general features of its API, open to any client.
 
-- **Pairing.** **Usage → Keys & budgets → Pair a device…** on the Devices card shows a pairing link
-  and a QR code, of the form `lmgw-pair:?v=2&name=…&url=…&fp=sha256:…&token=…`. It carries the
-  https URLs to try (LAN, VPN), the fingerprint of lmgw's own certificate authority and a one-time
+- **Pairing.** **Pair a device…** under **Apps & devices** shows a pairing link and a QR code, of
+  the form `lmgw-pair:?v=2&name=…&url=…&fp=sha256:…&token=…`. It carries the https URLs to try (LAN, VPN), the fingerprint of lmgw's own certificate authority and a one-time
   token that works once and expires after ten minutes by default, so treat it as a credential. The
   device makes its own key pair, enrols the public half over a connection pinned to that
   fingerprint and gets a certificate. Both sides then show a short code, and the device opens
-  nothing until the owner confirms it on the card. A client can register a URL scheme handler for
+  nothing until the owner confirms it in lmgw. A client can register a URL scheme handler for
   the link.
 - **The device listener.** A paired device connects to a TLS listener of its own, off until the
   first pairing turns it on, on the HTTP port's number plus one by default
@@ -209,6 +212,11 @@ and a way to offer its own tools. lmgw has these as general features of its API,
   approvals still open. `keepalive_s` (up to `chat_feed_keepalive_max_s`, 900 by default) sets the
   keep-alive a client wants, so a phone can hold the connection open in the background and get new
   messages and open approvals without any push service.
+- **Several answers to one message.** Regenerating a reply keeps the earlier one. A message lists
+  its `variants`, and `POST /chat/api/threads/{id}/variant` makes another the current one.
+  `POST /chat/api/threads/{id}/messages/{mid}/delete` deletes the message and everything after it;
+  send the message's `following` count as `{"expect": n}`, and the delete is refused with
+  `409 following_changed` if that number has changed.
 - **Ongoing conversations.** A folder can be marked as one conversation that continues.
   `POST /chat/api/folders/{id}/current` answers its current thread, starting a new one after the
   folder's idle time, or at once with `{"new": true}`.

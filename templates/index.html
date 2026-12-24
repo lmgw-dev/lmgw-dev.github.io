@@ -12,13 +12,13 @@
       <img class="lockup" src="{{ get_url(path='img/logo-dark.svg') }}" width="429" height="160" alt="lmgw, local model gateway">
     </picture>
     <p class="tagline">Your own GPU behind OpenAI- and Anthropic-compatible APIs, with the cloud one alias away.</p>
-    <p class="sub">lmgw is a Linux desktop app. It runs models on your graphics card in Podman containers and serves
+    <p class="sub">lmgw is a desktop app for Linux and Windows. It runs models on your graphics card and serves
       them on one local port, so tools and SDKs built for OpenAI or Anthropic only need a new base URL.</p>
     <div class="actions">
       <a class="btn primary" href="{{ config.extra.latest_release }}">Download lmgw {{ latest.tag | trim_start(pat="v") }}</a>
       <a class="btn" href="{{ get_url(path='@/lmgw.md') }}">What it does</a>
     </div>
-    <p class="meta">RPM for Fedora, usually an AppImage too · source on <a href="{{ config.extra.github_repo }}">GitHub</a> · MIT</p>
+    <p class="meta">RPM for Fedora, Arch package, Windows installer · source on <a href="{{ config.extra.github_repo }}">GitHub</a> · MIT</p>
     {% set hero = resize_image(path="img/shots/overview.png", width=2090, op="fit_width", format="webp", quality=90) %}
     <div class="window hero-shot"><img src="{{ hero.url }}" width="{{ hero.width }}" height="{{ hero.height }}" alt="The lmgw app window on its Overview page: running models and live requests"></div>
   </div>
@@ -31,13 +31,14 @@
       about a client changes when an alias moves from one to the other.</p>
     <div class="points">
       <div class="point"><h3>Your GPU, scheduled</h3><p>Chat, embedding, rerank, speech and image models each run in their
-        own container on llama.cpp, audio.cpp or stable-diffusion.cpp. They start when a request needs them and share
-        the card by measured VRAM.</p></div>
+        own container (a native process on Windows) on llama.cpp, audio.cpp or stable-diffusion.cpp. They start when a
+        request needs them and share the card, or several cards, by measured VRAM.</p></div>
       <div class="point"><h3>Two API dialects, one port</h3><p>OpenAI's chat completions, responses and embeddings next to
         Anthropic's messages. Any client reaches any chat model, with streaming, tool calls and reasoning translated both
         ways.</p></div>
       <div class="point"><h3>Cloud behind the same alias</h3><p>Point an alias at an OpenAI-compatible, Anthropic or Gemini
-        model instead, or give a local model a cloud fallback for the hours the GPU is busy with something else.</p></div>
+        model instead, or give a local model a cloud fallback for the hours the GPU is busy with something else. A cloud
+        model can have a fallback too, for when its provider can't be reached.</p></div>
       <div class="point"><h3>Voice</h3><p><code>/v1/realtime</code> speaks OpenAI's Realtime protocol, over a WebSocket or WebRTC,
         and answers with your own speech-to-text, chat and text-to-speech models. The Chat has dictation, read-aloud and a voice mode.</p></div>
       <div class="point"><h3>Set up by a check</h3><p>At start lmgw checks the graphics card, driver, container toolkit and disk, says what is
@@ -46,8 +47,11 @@
       <div class="point"><h3>Tools in one place</h3><p>Your MCP servers behind one <code>/mcp</code> endpoint, plus built-in
         tools that search library documentation and your own knowledge bases. Calls can wait for your approval, and
         long-running ones report back when they are done.</p></div>
-      <div class="point"><h3>A desktop app</h3><p>It lives in the tray and opens its own window, which takes the frame, fonts
-        and colours of KDE Plasma. Bound to your network, the same dashboard works in a browser.</p></div>
+      <div class="point"><h3>Documents to text</h3><p>One route turns PDFs, office files, web pages, e-books and e-mail into
+        Markdown, plain text or JSON. Tools that call docling-serve can call lmgw instead.</p></div>
+      <div class="point"><h3>A desktop app, or a server</h3><p>It lives in the tray and opens its own window, light or dark with
+        your desktop. Bound to your network, the same dashboard works in a browser, and a Podman image runs lmgw on a
+        server without a desktop.</p></div>
     </div>
   </div>
 </section>
